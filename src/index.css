@@ -1,0 +1,360 @@
+@import "tailwindcss";
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-sans/700.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+@theme {
+  --font-sans: "Geist Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--wb-bg);
+  --color-foreground: var(--wb-fg);
+  --color-surface: var(--wb-surface);
+  --color-surface-elevated: var(--wb-surface-elevated);
+  --color-muted: var(--wb-muted);
+  --color-border: var(--wb-border);
+  --color-accent: var(--wb-accent);
+  --color-accent-foreground: var(--wb-accent-fg);
+}
+
+:root {
+  --wb-bg: #f8f9fa;
+  --wb-fg: #18181b;
+  --wb-surface: #ffffff;
+  --wb-surface-elevated: #f1f5f9;
+  --wb-muted: #71717a;
+  --wb-border: rgba(24, 24, 27, 0.09);
+  --wb-accent: #0d9488;
+  --wb-accent-fg: #ffffff;
+}
+
+.dark {
+  --wb-bg: #0f1115;
+  --wb-fg: #f4f4f5;
+  --wb-surface: #161920;
+  --wb-surface-elevated: #1e222b;
+  --wb-muted: #a1a1aa;
+  --wb-border: rgba(255, 255, 255, 0.08);
+  --wb-accent: #14b8a6;
+  --wb-accent-fg: #091312;
+}
+
+* {
+  border-color: var(--wb-border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  touch-action: manipulation;
+  font-family: var(--font-sans);
+  background-color: var(--wb-bg);
+  color: var(--wb-fg);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Electron frameless titlebar drag helpers */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.38);
+}
+
+/* === Naruto Shinobi Scroll & Chakra Theme Layer === */
+[data-theme="naruto-shinobi"] main {
+  background-image:
+    radial-gradient(circle at 80% 85%, rgba(249, 115, 22, 0.12), transparent 45%),
+    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.05), transparent 40%),
+    repeating-radial-gradient(
+      circle at 0 0,
+      transparent 0,
+      transparent 28px,
+      rgba(249, 115, 22, 0.03) 29px,
+      transparent 30px
+    );
+}
+
+[data-theme="naruto-shinobi"] .naruto-headband {
+  background: linear-gradient(
+    180deg,
+    #4b5563 0%,
+    #9ca3af 30%,
+    #d1d5db 50%,
+    #6b7280 78%,
+    #374151 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #111827;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="naruto-shinobi"] .wb-scroll-card {
+  background: linear-gradient(180deg, #f3e2c7 0%, #ead2ae 100%);
+  color: #1f140c;
+  border-color: #c29968;
+  border-left-width: 8px;
+  border-right-width: 8px;
+  border-left-color: #b4844e;
+  border-right-color: #b4844e;
+  box-shadow:
+    inset 0 2px 6px rgba(120, 74, 24, 0.18),
+    0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme="naruto-shinobi"] .wb-scroll-card h2,
+[data-theme="naruto-shinobi"] .wb-scroll-card h3,
+[data-theme="naruto-shinobi"] .wb-scroll-card .text-foreground {
+  color: #1f140c;
+}
+
+[data-theme="naruto-shinobi"] .wb-scroll-card .text-muted {
+  color: #6b4c2e;
+}
+
+[data-theme="naruto-shinobi"] .wb-scroll-card .bg-background\/60,
+[data-theme="naruto-shinobi"] .wb-scroll-card .bg-background\/50,
+[data-theme="naruto-shinobi"] .wb-scroll-card .bg-surface {
+  background-color: #18120e;
+  color: #fff7ed;
+  border-color: rgba(249, 115, 22, 0.28);
+}
+
+[data-theme="naruto-shinobi"] .wb-scroll-card .bg-background\/60 .text-foreground,
+[data-theme="naruto-shinobi"] .wb-scroll-card .bg-background\/50 .text-foreground,
+[data-theme="naruto-shinobi"] .wb-scroll-card .bg-surface .text-foreground {
+  color: #fff7ed;
+}
+
+[data-theme="naruto-shinobi"] .wb-scroll-card .bg-background\/60 .text-muted,
+[data-theme="naruto-shinobi"] .wb-scroll-card .bg-background\/50 .text-muted,
+[data-theme="naruto-shinobi"] .wb-scroll-card .bg-surface .text-muted {
+  color: #fdba74;
+}
+
+@keyframes rasengan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rasengan-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 196px;
+  height: 196px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rasengan-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.9),
+    rgba(249, 115, 22, 0.95),
+    rgba(56, 189, 248, 0.15),
+    rgba(249, 115, 22, 0.9),
+    rgba(56, 189, 248, 0.9)
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+  animation: rasengan-spin 5s linear infinite;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.45)) drop-shadow(0 0 18px rgba(249, 115, 22, 0.35));
+}
+
+/* === Uchiha Itachi / Tsukuyomi Theme Layer === */
+[data-theme="uchiha-itachi"] main {
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(220, 38, 38, 0.14), transparent 38%),
+    radial-gradient(circle at 18% 82%, rgba(185, 28, 28, 0.09), transparent 44%);
+}
+
+[data-theme="uchiha-itachi"] .itachi-headband {
+  background: linear-gradient(
+    180deg,
+    #1f1b24 0%,
+    #3f3847 35%,
+    #52495c 50%,
+    #27222d 80%,
+    #141118 100%
+  );
+  border: 1px solid rgba(220, 38, 38, 0.48);
+  color: #f4f1f6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 10px rgba(220, 38, 38, 0.22);
+}
+
+[data-theme="uchiha-itachi"] .wb-scroll-card {
+  background: linear-gradient(180deg, #17121b 0%, #110d14 100%);
+  border-color: rgba(220, 38, 38, 0.3);
+  border-left-width: 4px;
+  border-right-width: 4px;
+  border-left-color: #dc2626;
+  border-right-color: #991b1b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.sharingan-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 196px;
+  height: 196px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sharingan-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(220, 38, 38, 0.95) 0deg 80deg,
+    rgba(20, 17, 23, 0.3) 80deg 120deg,
+    rgba(220, 38, 38, 0.95) 120deg 200deg,
+    rgba(20, 17, 23, 0.3) 200deg 240deg,
+    rgba(220, 38, 38, 0.95) 240deg 320deg,
+    rgba(20, 17, 23, 0.3) 320deg 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+  animation: rasengan-spin 7s linear infinite;
+  filter: drop-shadow(0 0 16px rgba(220, 38, 38, 0.55));
+}
+
+/* === Kakashi Hatake / Chidori Theme Layer === */
+[data-theme="kakashi-hatake"] main {
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.14), transparent 40%),
+    radial-gradient(circle at 18% 84%, rgba(14, 165, 233, 0.08), transparent 45%);
+}
+
+[data-theme="kakashi-hatake"] .kakashi-headband {
+  background: linear-gradient(
+    180deg,
+    #1e293b 0%,
+    #475569 32%,
+    #64748b 50%,
+    #334155 78%,
+    #0f172a 100%
+  );
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #f1f5f9;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 10px rgba(56, 189, 248, 0.2);
+}
+
+[data-theme="kakashi-hatake"] .wb-scroll-card {
+  background: linear-gradient(180deg, #151f2b 0%, #101720 100%);
+  border-color: rgba(56, 189, 248, 0.26);
+  border-left-width: 4px;
+  border-right-width: 4px;
+  border-left-color: #38bdf8;
+  border-right-color: #0284c7;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.chidori-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 196px;
+  height: 196px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.chidori-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.98) 0deg 45deg,
+    rgba(224, 242, 254, 0.9) 45deg 65deg,
+    rgba(15, 23, 42, 0.2) 65deg 120deg,
+    rgba(56, 189, 248, 0.95) 120deg 190deg,
+    rgba(224, 242, 254, 0.9) 190deg 210deg,
+    rgba(15, 23, 42, 0.2) 210deg 270deg,
+    rgba(56, 189, 248, 0.98) 270deg 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+  animation: rasengan-spin 3.2s linear infinite;
+  filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.65));
+}
+
+/* === Translucent Glass Theme === */
+html.glass {
+  --wb-bg: rgba(15, 23, 42, 0.35);
+  --wb-fg: #f8fafc;
+  --wb-surface: rgba(255, 255, 255, 0.06);
+  --wb-surface-elevated: rgba(255, 255, 255, 0.11);
+  --wb-muted: #e2e8f0;
+  --wb-border: rgba(255, 255, 255, 0.22);
+  --wb-accent: #38bdf8;
+  --wb-accent-fg: #0f172a;
+}
+
+html.glass body,
+html.glass #root {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.35), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.35), transparent 45%),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  background-attachment: fixed;
+}
+
+html.glass .bg-surface,
+html.glass .bg-surface\/40,
+html.glass .bg-surface\/60,
+html.glass .bg-background,
+html.glass .bg-background\/50,
+html.glass .bg-background\/60,
+html.glass .bg-background\/80 {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.glass .border-border {
+  border-color: rgba(255, 255, 255, 0.2);
+}
