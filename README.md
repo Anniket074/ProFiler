@@ -2,6 +2,8 @@
 
 A Windows file explorer built with Electron, React and TypeScript.
 
+![ProFiler showing a source folder with the preview pane open](screenshots/01_explorer.png)
+
 ProFiler covers the parts of Windows Explorer that get in the way: finding a file by name, seeing what is actually using disk space, and previewing a file without opening an application.
 
 ## Features

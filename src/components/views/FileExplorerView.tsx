@@ -424,7 +424,7 @@ export function FileExplorerView() {
               <div className="sticky top-0 z-10 flex h-8 items-center border-b border-border bg-surface/90 px-3 text-[11px] font-medium text-muted backdrop-blur-sm">
                 <button type="button" onClick={() => { if (fe.sortKey === 'name') fe.setSortDir(fe.sortDir === 'asc' ? 'desc' : 'asc'); else { fe.setSortKey('name'); fe.setSortDir('asc') } }} className="min-w-0 flex-1 text-left hover:text-foreground">Name {fe.sortKey === 'name' ? (fe.sortDir === 'asc' ? '▲' : '▼') : ''}</button>
                 <button type="button" onClick={() => { if (fe.sortKey === 'category') fe.setSortDir(fe.sortDir === 'asc' ? 'desc' : 'asc'); else { fe.setSortKey('category'); fe.setSortDir('asc') } }} className="w-28 shrink-0 text-left hover:text-foreground">Category {fe.sortKey === 'category' ? (fe.sortDir === 'asc' ? '▲' : '▼') : ''}</button>
-                <button type="button" onClick={() => { if (fe.sortKey === 'size') fe.setSortDir(fe.sortDir === 'asc' ? 'desc' : 'asc'); else { fe.setSortKey('size'); fe.setSortDir('desc') } }} className="w-24 shrink-0 text-right hover:text-foreground">Size {fe.sortKey === 'size' ? (fe.sortDir === 'asc' ? '▲' : '▼') : ''}</button>
+                <button type="button" onClick={() => { if (fe.sortKey === 'size') fe.setSortDir(fe.sortDir === 'asc' ? 'desc' : 'asc'); else { fe.setSortKey('size'); fe.setSortDir('desc') } }} className="w-24 shrink-0 pr-3 text-right hover:text-foreground">Size {fe.sortKey === 'size' ? (fe.sortDir === 'asc' ? '▲' : '▼') : ''}</button>
                 <button type="button" onClick={() => { if (fe.sortKey === 'modifiedAt') fe.setSortDir(fe.sortDir === 'asc' ? 'desc' : 'asc'); else { fe.setSortKey('modifiedAt'); fe.setSortDir('desc') } }} className="w-40 shrink-0 text-left hover:text-foreground">Modified {fe.sortKey === 'modifiedAt' ? (fe.sortDir === 'asc' ? '▲' : '▼') : ''}</button>
                 <div className="w-8 shrink-0" />
               </div>
@@ -479,7 +479,7 @@ export function FileExplorerView() {
                           <span className="text-muted">{e.category}</span>
                         </button>
                       </div>
-                      <div className="w-24 shrink-0 text-right font-mono text-muted">{e.isDir && e.size === 0 ? '—' : formatBytes(e.size)}</div>
+                      <div className="w-24 shrink-0 pr-3 text-right font-mono text-muted">{e.isDir && e.size === 0 ? '—' : formatBytes(e.size)}</div>
                       <div className="w-40 shrink-0 text-muted">{formatDate(e.modifiedAt)}</div>
                       <div className="flex w-8 shrink-0 items-center justify-end">
                         <button type="button" onClick={(ev) => { ev.stopPropagation(); setContextMenu({ x: ev.clientX, y: ev.clientY, entry: e }) }} className="rounded p-1 text-muted hover:text-foreground">

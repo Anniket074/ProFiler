@@ -20,6 +20,3 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
-
-# Screenshots belong to Workbench, not ProFiler
-/screenshots/
